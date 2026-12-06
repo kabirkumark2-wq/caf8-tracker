@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAF-8 Tracker</title>
+<meta name="theme-color" content="#0d7680">
+<meta name="description" content="CAF-8 Audit & Assurance 16-day study tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CAF-8">
+<style>@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lf-400.woff2) format("woff2")}@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lf-600.woff2) format("woff2")}@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/lf-800.woff2) format("woff2")}</style>
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a wall revision chart: 16 day strips that fill in as work gets done
+   PICTURE the 16-cell progress strip, each cell filling to its share of ticked tasks, today ringed
+   COLOUR pale pink ground, near-black ink, teal for done, claret for today
+   TYPE Libre Franklin 800 for titles and figures, Libre Franklin for text
+   LAYOUT title + big % on top, strip full width, then today's checklist open, other days folded; phone stacks */
+:root{color-scheme:light dark;--bg:#ffe9e2;--card:#fffaf8;--ink:#1a1817;--mute:#5d5450;--line:#ecccc2;--teal:#0d7680;--claret:#990f3d;--tint:#f7d6cc}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1512;--card:#271e1a;--ink:#f3e9e5;--mute:#b9aca6;--line:#433530;--teal:#3fb2bb;--claret:#e8608a;--tint:#33261f}}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+a{color:var(--teal);text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-bottom:12px}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{margin:0;color:var(--mute)}
+.big{text-align:right}
+.big b{display:block;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1;letter-spacing:-.03em;color:var(--teal)}
+.big span{color:var(--mute);font-size:15px;white-space:nowrap}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 15px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.cell:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.status{font-size:14px;color:var(--mute);margin-left:auto}
+.startl{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.startl input{min-height:44px;font:16px "Libre Franklin",sans-serif;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.friend{grid-column:1/-1;margin:0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.drive{grid-column:1/-1;display:none;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.drive.on{display:flex}
+.drive p{margin:0;flex:1 1 280px;font-size:15px}
+.drive input{flex:1 1 260px;min-height:44px;font:16px "Libre Franklin",sans-serif;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.top{grid-template-columns:1fr}.big{text-align:left}.status{margin-left:0;width:100%}}
+</style>
+<header class="band top">
+  <div>
+    <h1>CAF-8 audit tracker</h1>
+    <p class="sub"><span id="range">7–22 Dec</span> · 5 hours a day · tick each task as you finish it · notes and practice questions open as PDFs from Google Drive</p>
+  </div>
+  <div class="big"><b id="pct">0%</b><span id="tot">0 of 0 tasks</span></div>
+  <div class="links">
+    <a class="btn solid" id="folderBtn" target="_blank" rel="noopener">All PDFs in Google Drive</a>
+    <a class="btn" id="defsBtn" target="_blank" rel="noopener">Definitions PDF</a>
+    <label class="startl" for="startIn">Start date <input type="date" id="startIn"></label>
+    <button class="btn solid" id="installBtn" type="button" hidden>Install app</button>
+    <span class="status" id="status">Saved on this phone</span>
+  </div>
+  <p class="friend" id="friendNote">Your ticks, scores and weak points save on this phone. Notes and practice-question PDFs open in Google Drive (use the Gmail the folder was shared with). Videos open in YouTube.</p>
+  <p class="friend" id="iosHint" hidden><b>Install on iPhone:</b> tap the Share button in Safari, then <b>Add to Home Screen</b>.</p>
+</header>
+
+<style>
+.strip{padding-top:8px;padding-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.cell{position:relative;height:92px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);overflow:hidden;cursor:pointer;padding:6px 4px;text-align:center;font:inherit;color:var(--ink)}
+.cell::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--p,0%);background:var(--teal);opacity:.85;transition:height .4s ease}
+.cell b,.cell small{position:relative;display:block}
+.cell b{font-weight:800;font-size:20px;line-height:1.1}
+.cell small{font-size:13px;color:var(--mute);white-space:nowrap}
+.cell.full b,.cell.full small{color:#fff}
+.cell.today{border:3px solid var(--claret)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+@media(max-width:760px){.cells{grid-template-columns:repeat(8,minmax(0,1fr))}.cell{height:66px}.cell .m{display:none}}
+</style>
+<section class="band strip" aria-label="Progress by day">
+  <div class="cells" id="cells"></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>fills as you tick that day's tasks</span><span><i style="border:3px solid var(--claret)"></i>today</span><span id="daysDone"></span><span id="avg"></span></div>
+</section>
+
+<style>
+.routine{padding-top:4px;padding-bottom:4px}
+.routine ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.routine li{background:var(--tint);border-radius:8px;padding:8px 10px;font-size:14px}
+.routine b{display:block;font-size:15px}
+@media(max-width:760px){.routine ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band routine" aria-label="How each day runs">
+  <ol>
+    <li><b>Revise</b>35 min</li><li><b>New notes</b>1 h 45 min</li><li><b>Self-test</b>20 min</li>
+    <li><b>Book PQs</b>30 min</li><li><b>Videos</b>about 1 h 30 min</li><li><b>Score + weak points</b>5 min</li>
+  </ol>
+</section>
+
+<style>
+.days{display:grid;gap:10px}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.day.isToday{border:2px solid var(--claret)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+.dn{font-weight:800;font-size:20px;white-space:nowrap}
+.dn small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.df{font-weight:600}
+.dc{font-size:14px;color:var(--mute);white-space:nowrap;text-align:right}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s ease}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--claret);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.body{padding:0 16px 16px}
+ul.tasks{list-style:none;margin:0;padding:0}
+ul.tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+ul.tasks li.vid{padding-left:22px}
+ul.tasks input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+ul.tasks label{cursor:pointer;font-weight:600}
+.tm{font-weight:400;color:var(--mute);white-space:nowrap;margin-left:6px}
+.tx{display:block;font-weight:400;color:var(--ink)}
+li.done .tx,li.done label{color:var(--mute)}
+li.done label b{text-decoration:line-through}
+a.ch{font-weight:600;white-space:nowrap}
+.opt{font-size:13px;color:var(--mute)}
+.fill{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line);align-items:start}
+.fill label{font-weight:600;font-size:15px}
+.fill label span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.fill input{width:84px;min-height:44px;font:600 18px "Libre Franklin",sans-serif;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fill textarea{width:100%;min-height:72px;font:16px/1.4 "Libre Franklin",sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+@media(max-width:600px){summary{grid-template-columns:auto minmax(0,1fr)}.dc{grid-column:1/-1;text-align:left}.fill{grid-template-columns:1fr}}
+</style>
+<main class="band days" id="days"></main>
+
+<style>
+.weak h2{font-weight:800;font-size:28px;line-height:1.1;margin:0 0 10px}
+.weak ul{margin:0;padding-left:20px}
+.weak li{margin:4px 0}
+.weak .empty{color:var(--mute);margin:0}
+</style>
+<section class="band weak">
+  <h2>Weak points so far</h2>
+  <p class="empty" id="weakEmpty">Nothing yet. Write your weak points under each day and they'll collect here for Days 15–16.</p>
+  <ul id="weakList"></ul>
+</section>
+
+<script>
+{
+const D=[{"n":1,"date":"Mon 7 Dec","focus":"Ch 3 part A: planning and materiality","vm":102,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"Nothing to revise yet: go straight to today's new notes."},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[3]] sections 1–4 (pp 44–67): ISA 300 planning, understanding the business, ISA 320 materiality, materiality PQs"},{"k":"st","l":"Self-test","tm":"20 min","x":"Cover the notes and write every \"quoted\" definition from sections 1–3. Mark yourself out of 10."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:3]]"},{"k":"v:au9mGiSju6U","l":"Video","tm":"7 min","x":"Materiality practice question","vid":"au9mGiSju6U","opt":false},{"k":"v:6kRpfQCcNYw","l":"Video","tm":"56 min","x":"Practice questions + remaining area of strategy","vid":"6kRpfQCcNYw","opt":false},{"k":"v:fwiEmsREDew","l":"Video","tm":"39 min","x":"Scenario question on strategy and planning","vid":"fwiEmsREDew","opt":false}]},{"n":2,"date":"Tue 8 Dec","focus":"Ch 3 part B: audit risk, identifying risks, fraud","vm":115,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[3]] sections 1–3 (60-second versions + quoted definitions)"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[3]] sections 5–9 (pp 68–111): ISA 330 audit risk, identifying risks (exam technique), ISA 240 fraud, NPOs"},{"k":"st","l":"Self-test","tm":"20 min","x":"Ch 3 section 10 self-test."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:3]]"},{"k":"v:i2Jsf5USaGE","l":"Video","tm":"25 min","x":"ISA 240 practice question 1","vid":"i2Jsf5USaGE","opt":false},{"k":"v:baBJEl9N_7g","l":"Video","tm":"33 min","x":"ISA 240 practice question 2","vid":"baBJEl9N_7g","opt":false},{"k":"v:yOxjr99TO2o","l":"Video","tm":"33 min","x":"Risk with responses practice question 1","vid":"yOxjr99TO2o","opt":false},{"k":"v:0G5wjwmZyBo","l":"Video","tm":"24 min","x":"Practice question: risk and responses","vid":"0G5wjwmZyBo","opt":false}]},{"n":3,"date":"Wed 9 Dec","focus":"Ch 4: evidence, documentation, sampling","vm":94,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[3]] sections 5–8 (audit risk, fraud)"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[4]] all (pp 113–136): ISA 500 evidence, ISA 230 documentation, ISA 530 sampling"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 4 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:4]]"},{"k":"v:8EmF5lS_ewA","l":"Video","tm":"50 min","x":"Session 8: Sampling detailed practice","vid":"8EmF5lS_ewA","opt":false},{"k":"v:UOr3l_rFBT8","l":"Video","tm":"44 min","x":"Practice question – appropriateness of procedures + documentation","vid":"UOr3l_rFBT8","opt":false}]},{"n":4,"date":"Thu 10 Dec","focus":"Ch 5: internal control","vm":87,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[4]] + [[3]] sections 1–4"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[5]] all (pp 137–166): internal control, its elements, limitations, evaluation and control risk"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 5 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:5]]"},{"k":"v:mczXKk6atXM","l":"Video","tm":"20 min","x":"Internal control – sales cycle question","vid":"mczXKk6atXM","opt":false},{"k":"v:KGHBM2qlRT8","l":"Video","tm":"13 min","x":"Internal control – inventory cycle question","vid":"KGHBM2qlRT8","opt":false},{"k":"v:RzGQjXhlG8k","l":"Video","tm":"54 min","x":"Practice session 1 – risk + internal control evaluation","vid":"RzGQjXhlG8k","opt":false}]},{"n":5,"date":"Fri 11 Dec","focus":"Ch 6: tests of controls","vm":110,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[5]] + [[3]] sections 5–8"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[6]] all (pp 167–214): tests of controls in each cycle, other issues, data analytics"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 6 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:6]]"},{"k":"v:zQd7gE6czLA","l":"Video","tm":"23 min","x":"Identifying whether it is a TOD or TOC and which assertion it affects","vid":"zQd7gE6czLA","opt":false},{"k":"v:qpV9fJRuVd0","l":"Video","tm":"21 min","x":"Practice of data analytics","vid":"qpV9fJRuVd0","opt":false},{"k":"v:d_Oyfmeiwbs","l":"Video","tm":"66 min","x":"Session 6: TOC and TOD","vid":"d_Oyfmeiwbs","opt":false}]},{"n":6,"date":"Sat 12 Dec","focus":"Ch 7 + Ch 8: substantive intro, analytical, non-current assets","vm":101,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[6]] + [[4]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[7]] (pp 215–230) and [[8]] (pp 231–244)"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-tests at the end of the Ch 7 and Ch 8 tabs."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:7]] and [[pq:8]]"},{"k":"v:GtWoI14b3j0","l":"Video","tm":"22 min","x":"Analytical procedures practice question 1","vid":"GtWoI14b3j0","opt":false},{"k":"v:7Q-95TYU-60","l":"Video","tm":"37 min","x":"Past paper – analytical procedures","vid":"7Q-95TYU-60","opt":false},{"k":"v:ITt5_Skp43M","l":"Video","tm":"23 min","x":"Deciding appropriateness of procedures on PPE","vid":"ITt5_Skp43M","opt":false},{"k":"v:iKt-6ISMuoU","l":"Video","tm":"19 min","x":"Substantive procedures practice question 1","vid":"iKt-6ISMuoU","opt":false}]},{"n":7,"date":"Sun 13 Dec","focus":"Ch 9: inventory, receivables, bank","vm":92,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[7]] + [[8]] + [[5]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[9]] all (pp 245–284): inventory and ISA 501, receivables, prepayments, bank and cash"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 9 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:9]]"},{"k":"v:n6KofCYSXeU","l":"Video","tm":"43 min","x":"Session 17: Detailed revision via external confirmation question","vid":"n6KofCYSXeU","opt":false},{"k":"v:66BYck-JvsQ","l":"Video","tm":"24 min","x":"Substantive procedures practice question 2","vid":"66BYck-JvsQ","opt":false},{"k":"v:knxBx09xR9w","l":"Video","tm":"25 min","x":"Substantive procedures practice question 3","vid":"knxBx09xR9w","opt":false}]},{"n":8,"date":"Mon 14 Dec","focus":"Ch 10 + Ch 11: other areas, related parties","vm":100,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[9]] + [[6]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[10]] (pp 285–304) and [[11]] (pp 305–322)"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-tests at the end of the Ch 10 and Ch 11 tabs."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:10]] and [[pq:11]]"},{"k":"v:B3F9kxiwuKM","l":"Video","tm":"18 min","x":"Substantive procedures on payables – practice question","vid":"B3F9kxiwuKM","opt":false},{"k":"v:FqcBkIJFnqE","l":"Video","tm":"28 min","x":"Substantive procedures on a restructuring provision","vid":"FqcBkIJFnqE","opt":false},{"k":"v:ZeDrt71dGnE","l":"Video","tm":"54 min","x":"Practice session 3 – full related-party revision + practice","vid":"ZeDrt71dGnE","opt":false}]},{"n":9,"date":"Tue 15 Dec","focus":"Ch 15: misstatements, subsequent events, written reps, going concern","vm":103,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[10]] + [[11]] + [[7]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[15]] all (pp 443–480): ISA 450, ISA 560, ISA 580, ISA 570"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 15 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:15]]"},{"k":"v:QVj8lkDVNdE","l":"Video","tm":"19 min","x":"Report with subsequent event consideration and procedures on sale or return","vid":"QVj8lkDVNdE","opt":false},{"k":"v:LsgRzKnHj10","l":"Video","tm":"84 min","x":"Class 4 – quiz + material uncertainty","vid":"LsgRzKnHj10","opt":false}]},{"n":10,"date":"Wed 16 Dec","focus":"Ch 14 part A: purpose of the report, ISA 700, ISA 701, Companies Act","vm":89,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[15]] + [[9]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[14]] sections 1–4 (pp 377–397)"},{"k":"st","l":"Self-test","tm":"20 min","x":"Cover the notes and write every \"quoted\" definition from sections 1–4. Mark yourself out of 10."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:14]]"},{"k":"v:IKU4Lzg-x7Y","l":"Video","tm":"7 min","x":"Audit report practice question 1","vid":"IKU4Lzg-x7Y","opt":false},{"k":"v:ap0oUG6YP-4","l":"Video","tm":"9 min","x":"Audit report practice question 1, part 2","vid":"ap0oUG6YP-4","opt":false},{"k":"v:06tslDyL65c","l":"Video","tm":"6 min","x":"Audit report practice question 2","vid":"06tslDyL65c","opt":false},{"k":"v:5vIxlUIm31s","l":"Video","tm":"22 min","x":"Audit report practice question 3","vid":"5vIxlUIm31s","opt":false},{"k":"v:8cLOGLSNEPI","l":"Video","tm":"32 min","x":"Grand practice session 1: Deciding the type of audit opinion","vid":"8cLOGLSNEPI","opt":false},{"k":"v:izH8ibAy3KY","l":"Video","tm":"13 min","x":"Captain Ltd past paper","vid":"izH8ibAy3KY","opt":false}]},{"n":11,"date":"Thu 17 Dec","focus":"Ch 14 part B: modified opinions (ISA 705), EOM and other matter (ISA 706)","vm":92,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[14]] sections 1–4 + [[10]] + [[11]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[14]] sections 5–8 (pp 398–442), including the mixed report questions"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 14 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:14]]"},{"k":"v:fhKSCmif-Wc","l":"Video","tm":"16 min","x":"Key audit matter – application 2 (past paper)","vid":"fhKSCmif-Wc","opt":false},{"k":"v:jHNA9kZ3FK0","l":"Video","tm":"30 min","x":"Key audit matter – final past paper","vid":"jHNA9kZ3FK0","opt":false},{"k":"v:UozadmbMe5w","l":"Video","tm":"19 min","x":"Buzz Limited past paper","vid":"UozadmbMe5w","opt":false},{"k":"v:PuHu-WKdxwc","l":"Video","tm":"27 min","x":"Ghizer Limited past paper","vid":"PuHu-WKdxwc","opt":false}]},{"n":12,"date":"Fri 18 Dec","focus":"Ch 13: professional ethics","vm":97,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[14]] + [[15]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[13]] all (pp 341–376): fundamental principles, conceptual framework, threats and safeguards"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-test at the end of the Ch 13 tab."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:13]]"},{"k":"v:Bpqi1F4abLY","l":"Video","tm":"44 min","x":"Session 9 – ethics part 1 (3 questions)","vid":"Bpqi1F4abLY","opt":false},{"k":"v:Krg-mxsEN7k","l":"Video","tm":"53 min","x":"Chillas Limited (Spring 2023) + Rumi Iqbal & Co (Autumn 2023)","vid":"Krg-mxsEN7k","opt":false}]},{"n":13,"date":"Sat 19 Dec","focus":"Ch 12 + Ch 16: reliance on others, review engagements","vm":71,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[13]] + [[14]] sections 5–8"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[12]] (pp 323–340) and [[16]] (pp 481–507)"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-tests at the end of the Ch 12 and Ch 16 tabs."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:12]] and [[pq:16]]"},{"k":"v:Nca_CCpECjg","l":"Video","tm":"27 min","x":"Analytical and inquiry ISRE practice question","vid":"Nca_CCpECjg","opt":false},{"k":"v:FuBvFOx-D2w","l":"Video","tm":"44 min","x":"Session 19: ISRE 2400 detailed","vid":"FuBvFOx-D2w","opt":false}]},{"n":14,"date":"Sun 20 Dec","focus":"Ch 1 + Ch 2: concept of audit, obtaining an engagement","vm":110,"t":[{"k":"rev","l":"Revise","tm":"35 min","x":"[[12]] + [[16]] + [[13]]"},{"k":"new","l":"New notes","tm":"1 h 45 min","x":"[[1]] (pp 1–26) and [[2]] (pp 27–42)"},{"k":"st","l":"Self-test","tm":"20 min","x":"Self-tests at the end of the Ch 1 and Ch 2 tabs."},{"k":"pq","l":"Book PQs","tm":"30 min","x":"2 practice questions, closed notes, then check against Part 2 (answers): [[pq:1]] and [[pq:2]]"},{"k":"v:zqXGvqnN0ko","l":"Video","tm":"20 min","x":"Practice question on EL, recurring audits and change in terms of engagement","vid":"zqXGvqnN0ko","opt":false},{"k":"v:cwK6v1Ub-lc","l":"Video","tm":"34 min","x":"Sunflower Limited – difficult practice session","vid":"cwK6v1Ub-lc","opt":false},{"k":"v:pnfQMZoU_fw","l":"Video","tm":"56 min","x":"Session 18: Audit quality","vid":"pnfQMZoU_fw","opt":false}]},{"n":15,"date":"Mon 21 Dec","focus":"Revision A: Ch 3–9 + mixed practice","vm":184,"t":[{"k":"rev","l":"Revise","tm":"1 h 30 min","x":"[[3]] [[4]] [[5]] [[6]] [[7]] [[8]] [[9]]: 60-second versions, quoted definitions, review checklists."},{"k":"st","l":"Self-test","tm":"20 min","x":"Redo the 2 self-tests with your lowest tracker scores."},{"k":"v:vbNmfCgiGsE","l":"Video","tm":"64 min","x":"Session 2 – risk and response (many risks in one question)","vid":"vbNmfCgiGsE","opt":false},{"k":"v:nFZCS9BVFWI","l":"Video","tm":"49 min","x":"Grand practice session 4: Internal control and substantive with assertions","vid":"nFZCS9BVFWI","opt":false},{"k":"v:XKB6uNCByCM","l":"Video","tm":"71 min","x":"Session 7: Mix standards","vid":"XKB6uNCByCM","opt":false}]},{"n":16,"date":"Tue 22 Dec","focus":"Revision B + timed mock","vm":0,"t":[{"k":"rev","l":"Revise","tm":"1 h","x":"[[10]] [[11]] [[12]] [[13]] [[14]] [[15]] [[16]] [[1]] [[2]]: 60-second versions only."},{"k":"mock","l":"Timed mock","tm":"3 h","x":"One full CAF-8 past paper, closed book, no breaks."},{"k":"mark","l":"Mark it","tm":"45 min","x":"Against the official solution. List every point you missed."},{"k":"w5","l":"Weakest 5","tm":"15 min","x":"Write your 5 weakest areas below and re-read those notes before the exam."},{"k":"v:43UHJPeL1ec","l":"Video","tm":"90 min","x":"Final practice session (2 questions)","vid":"43UHJPeL1ec","opt":true}]}];
+const FILE=id=>'https://drive.google.com/file/d/'+id+'/view';
+const FOLDER='https://drive.google.com/drive/folders/1yUgZh1wTyHXL7j2odKkeqnTEbRdsDY6G';
+const DEFS=FILE('1dfZzRoJvXqNnPML_U8VSW4nW_CxUvGlw');
+const NOTES={"1": "1T0zwFdPFGMkRqwVXAggqn8xq4czf0UUF", "2": "1zYX9yfz6rHv0vf8R62WqDHBIePSwQQO3", "3": "11IWFNEVJ-XudU2Qq8qLUH7rXq4PKQWPP", "4": "1Aj1AT6ZE85eQ9ad3bGAPavf1Sg_0lzBD", "5": "1Ie4pTDuZuuG6TV-Uzo_yf5AvxF5Yvat_", "6": "1QCs3MwB7JZ8pTqf_FBSaPJM4Qh0VUCgJ", "7": "15w03EoFzQfJreAmy8qN2SYkrSU2a6d_m", "8": "1uIpz9iBG8dQZ8jVdNMn5_vJAp_HcUyvs", "9": "1YpG-pYnTBRMu5pb8GPqvR9mOkiKPRlF9", "10": "1zNFCBGMHakW-6YWSpJ79uRoKZR_ftwCA", "11": "12ZBNJEqu16lzbIRqjwRWVra-E7k26HWi", "12": "1hsSsY1P9lZ0QatSgtqh1XmVZmXpdj656", "13": "1esWU3laDbIUlF47Nc79JyBeFmbIzJNMK", "14": "1ejTV5HZLbDo72TcIToElbTBfN8DOS9rg", "15": "1pPiYakIDCuV5P5VE-SXIVF_8sw2sN9a0", "16": "1L8ZKut7YVaEE-2Ii7ah1beTqKgA7FhOG"};
+const PQS={"1": "1P1rFhuLLflUaQT4WUdOx7GO7ZPO-DM7p", "2": "1x3ql4r9suFl8O4prlkheXdhJhGjEO7Uj", "3": "1fXKUM4jIyqMA6qCZzGLzV4WgC7G8nIWf", "4": "10NqlzW_wyYcO1ns31bk2Uuf8t3EQNPgK", "5": "1pgxsKrLwmIG0FzQqrxzSHm9urp8hUWh-", "6": "1T2WJemsja8EN0Qedi_Oc55vFwGtZBox8", "7": "17v95A1YKPxTrS_6m35VTVqVkF9hTxWMC", "8": "1bid1tMymmLy8QPi5ArbSXxO06MKu6uKA", "9": "1UR8IifmYTkrK1Q-PG9rEZp1-4pXJ05i6", "10": "1pjq7dGgI9We3wOq9teK01wmGYqgXDDVC", "11": "1nFdi85o7NSDPRAQK5UlwP7h8Je3B-gkX", "12": "1127ALU5AB5jT5rTkrv_-LgXUhyHzLcbn", "13": "1JrHn4O5HvbcfqHStAoLi_T29O-cqXm5m", "14": "1W_oqh7pF3IzJiwt2Ecp-8Qv0ZZkvqjoC", "15": "1QYdMmuvVGLBaI53pz5P7K1j4BzVtSzuh", "16": "1J6SnP8LWawpm1pqB3TTcKPrRpTEqBd0C"};
+const LS='caf8-tracker-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chap=s=>esc(s).replace(/\[\[pq:(\d+)\]\]/g,(m,c)=>'<a class="ch" href="'+FILE(PQS[c])+'" target="_blank" rel="noopener">Ch '+c+' practice questions (PDF)</a>').replace(/\[\[(\d+)\]\]/g,(m,c)=>'<a class="ch" href="'+FILE(NOTES[c])+'" target="_blank" rel="noopener">Ch '+c+' notes (PDF)</a>');
+const obj=o=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+const norm=o=>{o=obj(o);const d={},s={},w={};for(const[k,v]of Object.entries(obj(o.done)))if(v===true)d[k]=true;for(const[k,v]of Object.entries(obj(o.score)))if(typeof v==='string'&&v)s[k]=v.slice(0,4);for(const[k,v]of Object.entries(obj(o.weak)))if(typeof v==='string'&&v)w[k]=v.slice(0,2000);return{done:d,score:s,weak:w,start:(typeof o.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.start))?o.start:''}};
+let S=norm({});
+try{const l=localStorage.getItem(LS);if(l)S=norm(JSON.parse(l))}catch(e){}
+
+const DEF_START='2026-12-07';
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const startDate=()=>{const[y,m,d]=(S.start||DEF_START).split('-').map(Number);return new Date(y,m-1,d)};
+const dayDate=n=>{const b=startDate();return new Date(b.getFullYear(),b.getMonth(),b.getDate()+n-1)};
+const fmt=dt=>WD[dt.getDay()]+' '+dt.getDate()+' '+MO[dt.getMonth()];
+let today=1;
+function calcToday(){const n=new Date();const i=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-startDate())/864e5)+1;today=i<1?1:(i>16?0:i)}
+const key=(n,k)=>n+':'+k;
+const req=d=>d.t.filter(t=>!t.opt);
+const doneCount=d=>req(d).filter(t=>S.done[key(d.n,t.k)]).length;
+
+$('folderBtn').href=FOLDER;$('defsBtn').href=DEFS;
+const task=(d,t)=>{const id='c-'+d.n+'-'+t.k.replace(/[^\w-]/g,'_');
+  if(t.vid)return '<li class="vid" data-k="'+esc(t.k)+'"><input type="checkbox" id="'+id+'" data-n="'+d.n+'" data-k="'+esc(t.k)+'"><span><a href="https://www.youtube.com/watch?v='+esc(t.vid)+'" target="_blank" rel="noopener">'+esc(t.x)+'</a><span class="tm">'+esc(t.tm)+'</span>'+(t.opt?' <span class="opt">optional</span>':'')+'</span></li>';
+  return '<li data-k="'+esc(t.k)+'"><input type="checkbox" id="'+id+'" data-n="'+d.n+'" data-k="'+esc(t.k)+'"><span><label for="'+id+'"><b>'+esc(t.l)+'</b><span class="tm">'+esc(t.tm)+'</span></label><span class="tx">'+chap(t.x)+'</span></span></li>'};
+function render(){
+  calcToday();
+  const a=dayDate(1),z=dayDate(16);$('range').textContent=a.getDate()+' '+MO[a.getMonth()]+' – '+z.getDate()+' '+MO[z.getMonth()];
+  $('startIn').value=S.start||DEF_START;
+  $('cells').innerHTML=D.map(d=>{const dt=dayDate(d.n);return '<button type="button" class="cell" id="cell-'+d.n+'" data-n="'+d.n+'" aria-label="Day '+d.n+'"><b>'+d.n+'</b><small>'+dt.getDate()+'<span class="m"> '+MO[dt.getMonth()]+'</span></small></button>'}).join('');
+  $('days').innerHTML=D.map(d=>{const v=d.t.filter(t=>t.vid&&!t.opt).length;
+  return '<details class="day'+(d.n===today?' isToday':'')+'" id="day-'+d.n+'"><summary><span class="dn">Day '+d.n+'<small>'+esc(fmt(dayDate(d.n)))+'</small></span><span class="df">'+chap(d.focus)+(d.n===today?'<span class="tag">Today</span>':'')+'</span><span class="dc" id="dc-'+d.n+'"></span><span class="bar"><i id="bar-'+d.n+'"></i></span></summary><div class="body"><ul class="tasks">'
+  +d.t.filter(t=>!t.vid).map(t=>task(d,t)).join('')
+  +(v?'<li><span></span><span><b>Videos</b><span class="tm">'+(d.vm>=60?Math.floor(d.vm/60)+' h '+String(d.vm%60).padStart(2,'0')+' min':d.vm+' min')+'</span><span class="tx">Pause at every question, write your answer, then watch his.</span></span></li>':'')
+  +d.t.filter(t=>t.vid).map(t=>task(d,t)).join('')
+  +'</ul><div class="fill"><label for="s-'+d.n+'">Self-test score<span>out of 10</span></label><input id="s-'+d.n+'" data-n="'+d.n+'" type="number" inputmode="decimal" min="0" max="10" step="0.5"><label for="w-'+d.n+'">Weak points<span>what to re-read</span></label><textarea id="w-'+d.n+'" data-n="'+d.n+'" placeholder="e.g. mixed up the 3 types of misstatement"></textarea></div></div></details>'}).join('');
+  const open0=today||(D.find(d=>doneCount(d)<req(d).length)||D[15]).n;
+  $('day-'+open0).open=true;
+}
+
+function refresh(){
+  let all=0,dn=0,full=0,sc=[];
+  for(const d of D){const r=req(d).length,c=doneCount(d);all+=r;dn+=c;if(c===r)full++;
+    const p=Math.round(c/r*100);
+    $('bar-'+d.n).style.width=p+'%';$('dc-'+d.n).textContent=c+' of '+r+' done'+(S.score[d.n]?' · '+S.score[d.n]+'/10':'');
+    const cell=$('cell-'+d.n);cell.style.setProperty('--p',p+'%');cell.classList.toggle('full',p===100);cell.classList.toggle('today',d.n===today);
+    for(const t of d.t){const el=document.querySelector('#day-'+d.n+' input[data-k="'+CSS.escape(t.k)+'"]');if(!el)continue;el.checked=!!S.done[key(d.n,t.k)];el.closest('li').classList.toggle('done',el.checked)}
+    const s=$('s-'+d.n),w=$('w-'+d.n);
+    if(document.activeElement!==s)s.value=S.score[d.n]||'';
+    if(document.activeElement!==w)w.value=S.weak[d.n]||'';
+    if(S.score[d.n]&&!isNaN(+S.score[d.n]))sc.push(+S.score[d.n]);}
+  const pct=all?Math.round(dn/all*100):0;
+  $('pct').textContent=pct+'%';$('tot').textContent=dn+' of '+all+' tasks done';
+  $('daysDone').textContent=full+' of 16 days complete';
+  $('avg').textContent=sc.length?'average self-test '+(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1)+'/10':'';
+  const wl=D.filter(d=>S.weak[d.n]);
+  $('weakEmpty').hidden=wl.length>0;
+  $('weakList').innerHTML=wl.map(d=>'<li><b>Day '+d.n+'</b> ('+esc(d.focus.split(':')[0])+'): '+esc(S.weak[d.n])+'</li>').join('');
+}
+
+let ref=null,writing=false,dirty=false,tm=0,retried=false,dbOk=false;
+const status=t=>{$('status').textContent=t};
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(!ref){if(!dbOk)status('Saved on this phone');return}
+  dirty=true;clearTimeout(tm);tm=setTimeout(flush,700);status('Saving…')}
+async function flush(){if(!ref)return;if(writing)return;writing=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));retried=false;status('Saved to your account · syncs on every device')}
+  catch(e){const c=e&&e.code;if(c==='unavailable'&&!retried){retried=true;dirty=true;setTimeout(()=>{writing=false;flush()},800+Math.random()*1200);return}
+    status('Not synced ('+(c||'error')+'). Kept on this device.')}
+  writing=false;if(dirty)flush()}
+
+$('days').addEventListener('change',e=>{const el=e.target;
+  if(el.matches('input[type=checkbox]')){const k=key(el.dataset.n,el.dataset.k);if(el.checked)S.done[k]=true;else delete S.done[k];refresh();save()}});
+$('days').addEventListener('input',e=>{const el=e.target,n=el.dataset.n;if(!n)return;
+  if(el.type==='number'){let v=el.value.trim();if(v!==''){const x=Math.max(0,Math.min(10,+v));v=isNaN(x)?'':String(x)}if(v)S.score[n]=v;else delete S.score[n]}
+  else if(el.tagName==='TEXTAREA'){const v=el.value.slice(0,2000);if(v.trim())S.weak[n]=v;else delete S.weak[n]}
+  else return;
+  refresh();save()});
+$('cells').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const d=$('day-'+c.dataset.n);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
+$('startIn').addEventListener('change',()=>{const v=$('startIn').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;S.start=v===DEF_START?'':v;render();refresh();save()});
+render();
+refresh();
+
+
+}
+</script>
+
+<script>
+(()=>{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ if(standalone)return;
+ const btn=document.getElementById('installBtn');let ev=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hidden=false});
+ btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;btn.hidden=true});
+ addEventListener('appinstalled',()=>{btn.hidden=true});
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios)document.getElementById('iosHint').hidden=false;})();
+</script>
+</body>
+</html>
