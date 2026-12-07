@@ -1,0 +1,32 @@
+{
+ "name": "CAF-8 Practice Videos",
+ "short_name": "CAF-8 Videos",
+ "description": "CAF-8 audit practice videos by chapter and by ISA, with progress tracking",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffe9e2",
+ "theme_color": "#990f3d",
+ "orientation": "portrait",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
