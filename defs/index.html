@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAF-8 Definitions</title>
+<meta name="theme-color" content="#1a1817">
+<meta name="description" content="Learn the CAF-8 audit definitions word for word, with fading blanks and spaced review">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CAF-8 Defs">
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(../fonts/lf-400.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(../fonts/lf-600.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(../fonts/lf-800.woff2) format("woff2")}
+/* VOICE calm, encouraging drill coach · IDEA the words come back one step at a time · COLOUR pink ground, ink, teal = right/progress, claret = missed */
+:root{color-scheme:light dark;--bg:#ffe9e2;--card:#fffaf8;--ink:#1a1817;--mute:#5d5450;--line:#ecccc2;--teal:#0d7680;--claret:#990f3d;--tint:#f7d6cc;--ok:#e2f1ef;--bad:#f9dde5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1512;--card:#271e1a;--ink:#f3e9e5;--mute:#b9aca6;--line:#433530;--teal:#3fb2bb;--claret:#e8608a;--tint:#33261f;--ok:#183634;--bad:#3d1b27}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,32px) max(4vw,16px);max-width:820px;margin:0 auto}
+a{color:var(--teal);text-underline-offset:2px}
+h1{font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{margin:0;color:var(--mute);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 16px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.bad{border-color:var(--claret);color:var(--claret)}
+.btn.big{min-height:56px;font-size:18px;width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-weight:800;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:10px;border-radius:6px;background:var(--tint);overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;width:var(--p,0%);background:var(--teal);transition:width .4s ease}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.panel h3{margin:0 0 8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Libre Franklin",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+select{min-height:44px;font:16px "Libre Franklin",sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px}
+.how{font-size:15px;color:var(--mute);margin:0}
+.how ol{margin:6px 0 0;padding-left:20px}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:16px 18px;margin:10px 0}
+.meta{font-size:14px;color:var(--mute)}
+.step{display:flex;gap:4px;margin:8px 0 12px}
+.step i{flex:1;height:6px;border-radius:3px;background:var(--tint)}
+.step i.on{background:var(--teal)}
+.steplabel{font-weight:600;font-size:15px;color:var(--teal);margin:0}
+.def{font-size:19px;line-height:1.75;margin:10px 0}
+.chunks{margin:10px 0;padding-left:26px;font-size:19px;line-height:1.6}
+.chunks li{margin:6px 0}
+.blank{font:inherit;font-size:17px;border:0;border-bottom:2px solid var(--ink);background:var(--tint);color:var(--ink);padding:1px 4px;border-radius:4px 4px 0 0;margin:0 2px}
+.blank.ok{border-bottom-color:var(--teal);background:var(--ok)}
+.blank.no{border-bottom-color:var(--claret);background:var(--bad);text-decoration:line-through}
+.fix{font-weight:700;color:var(--claret);margin-right:4px}
+.skel{font-size:19px;line-height:1.8;letter-spacing:.02em;margin:10px 0;font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea{width:100%;min-height:130px;font:17px/1.5 "Libre Franklin",sans-serif;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px}
+.miss{background:var(--bad);color:var(--claret);font-weight:700;border-radius:3px;padding:0 2px}
+.res{font-weight:700;margin:8px 0}
+.res.good{color:var(--teal)}.res.badr{color:var(--claret)}
+.flag{font-size:14px;color:var(--mute);font-style:italic;margin:6px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.list{margin:0;padding:0;list-style:none}
+.list li{border-bottom:1px solid var(--line)}
+.list details>summary{list-style:none;cursor:pointer;padding:12px 2px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.list details>summary::-webkit-details-marker{display:none}
+.tag{font-size:13px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:2px 8px;color:var(--mute)}
+.tag.m{border-color:var(--teal);color:var(--teal);font-weight:700}
+.tag.d{border-color:var(--claret);color:var(--claret)}
+.chh{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--claret);margin:18px 0 0}
+#q{width:100%;min-height:46px;font:16px "Libre Franklin",sans-serif;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ex{padding:0 2px 12px}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band" id="app"></div>
+<script>
+const DEFS=[{"ch": 1, "term": "Audit", "text": "An audit is an official examination of the accounts (or accounting systems) of an entity (by an auditor)."}, {"ch": 1, "term": "Objective of an audit", "text": "to enable an auditor to convey an opinion as to whether or not the financial statements of an entity are prepared according to an applicable financial reporting framework."}, {"ch": 1, "term": "Financial statements", "text": "A structured representation of historical financial information, including disclosures, intended to communicate an entity's economic resources or obligations at a point in time, or the changes therein for a period of time, in accordance with a financial reporting framework."}, {"ch": 1, "term": "Applicable financial reporting framework", "text": "The financial reporting framework adopted by management and, where appropriate, those charged with governance in the preparation of the financial statements that is acceptable in view of the nature of the entity and the objective of the financial statements, or that is required by law or regulation."}, {"ch": 1, "term": "Stewardship", "text": "The directors have a stewardship role. They look after the assets of the company and manage them on behalf of the shareholders."}, {"ch": 1, "term": "Agency", "text": "Applies \"whenever one person or group of individuals acts as an agent on behalf of someone else (the principal).\" The agent \"has a legal duty to act in the best interests of the principal, and should be accountable to the principal for everything that he does as agent.\""}, {"ch": 1, "term": "Accountability", "text": "As agent of the shareholders, the board of directors is accountable to the shareholders. The directors show their accountability to the shareholders by preparing annual financial statements and presenting them to the shareholders for discussion and approval."}, {"ch": 1, "term": "True and fair (fair presentation)", "text": "the phrase 'true and fair view' has no legal definition, the term 'true' implies free from error, and 'fair' implies that there is no undue bias in the financial statements or the way in which they have been presented."}, {"ch": 1, "term": "Material information (Ch 1 wording)", "text": "Information is material if, on the basis of the financial statements, it could influence the economic decisions of users should it be omitted or misstated."}, {"ch": 1, "term": "IFEA", "text": "a non-profit organization that supports high-quality, international standard setting in ethics, audit, and assurance in the public interest."}, {"ch": 1, "term": "IAASB", "text": "an independent standard-setting body that serves the public interest by setting high-quality international standards for auditing, assurance, and other related standards, and by facilitating the convergence of international and national auditing and assurance standards. In doing so, the IAASB enhances the quality and consistency of practice throughout the world and strengthens public confidence in the global auditing and assurance profession."}, {"ch": 1, "term": "Professional scepticism", "text": "An attitude that includes a questioning mind, being alert to conditions which may indicate possible misstatement due to error or fraud, and a critical assessment of audit evidence."}, {"ch": 1, "term": "Professional judgement", "text": "The application of relevant training, knowledge and experience, within the context provided by auditing, accounting and ethical standards, in making informed decisions about the courses of action that are appropriate in the circumstances of the audit engagement."}, {"ch": 1, "term": "Sufficiency of audit evidence", "text": "Sufficiency is the measure of the quantity of audit evidence."}, {"ch": 1, "term": "Appropriateness of audit evidence", "text": "Appropriateness is the measure of the quality of audit evidence in terms of its relevance and reliability."}, {"ch": 3, "term": "Audit programme", "text": "Sets of instructions to the audit team, specifying the audit procedures that should be performed in each area of the audit."}, {"ch": 3, "term": "Business risks", "text": "risks occurring as a result of significant conditions, events, circumstances, actions or inactions that could affect an entity's ability to reach its objectives and carry out its strategies. Business risks can also occur as a result of setting of inappropriate objectives, strategies or goals."}, {"ch": 3, "term": "Assertions", "text": "Representations, explicit or otherwise, with respect to the recognition, measurement, presentation and disclosure of information in the financial statements which are inherent in management representing that the financial statements are prepared in accordance with the applicable financial reporting framework. Assertions are used by the auditor to consider the different types of potential misstatements that may occur when identifying, assessing and responding to the risks of material misstatement."}, {"ch": 3, "term": "Occurrence (transactions)", "text": "Transactions and events that have been recorded or disclosed have occurred and relate to the entity."}, {"ch": 3, "term": "Completeness (transactions)", "text": "There are no unrecorded transactions, events and disclosures."}, {"ch": 3, "term": "Accuracy (transactions)", "text": "Amounts and other data relating to recorded transactions and events have been recorded appropriately and related disclosures have been appropriately measured and described."}, {"ch": 3, "term": "Cut-off (transactions)", "text": "Transactions and events have been recorded in the correct accounting period."}, {"ch": 3, "term": "Classification (transactions)", "text": "Transactions and events have been recorded in the proper accounts."}, {"ch": 3, "term": "Presentation (transactions)", "text": "Transactions and events are appropriately aggregated or disaggregated and clearly described and related disclosures are relevant and understandable."}, {"ch": 3, "term": "Existence (balances)", "text": "Assets, liabilities and equity interests exist."}, {"ch": 3, "term": "Rights and obligations (balances)", "text": "The entity holds or controls the rights to assets, and liabilities are those of the entity."}, {"ch": 3, "term": "Completeness (balances)", "text": "There are no unrecorded assets, liabilities or equity interests and all related disclosures have been included."}, {"ch": 3, "term": "Accuracy, valuation and allocation (balances)", "text": "Assets, liabilities and equity interests are included in the financial statements at appropriate amounts and any resulting valuation or allocation adjustments are appropriately recorded and related disclosures have been appropriately measured and described."}, {"ch": 3, "term": "Classification (balances)", "text": "Assets, liabilities and equity interests have been recorded in the proper accounts.", "flag": "Not printed as a separate quote in the book's list; this is the ISA wording."}, {"ch": 3, "term": "Presentation (balances)", "text": "Assets, liabilities and equity interests are appropriately aggregated or disaggregated and clearly described, and related disclosures are relevant and understandable."}, {"ch": 3, "term": "Risks at the financial statement level", "text": "risks which are pervasive to the financial statements as a whole and which potentially affect many assertions."}, {"ch": 3, "term": "Materiality", "text": "Misstatements, including omissions, are considered to be material if they, individually or in aggregate, could reasonably be expected to influence the economic decisions of users taken on the basis of the financial statements."}, {"ch": 3, "term": "Performance materiality", "text": "The amount set by the auditor at less than materiality for the financial statements as a whole to reduce to an appropriately low level the probability that the aggregate of uncorrected and undetected misstatements exceeds materiality for the financial statements as a whole."}, {"ch": 3, "term": "Audit risk", "text": "The risk that the auditor expresses an inappropriate audit opinion when the financial statements are materially misstated. Audit risk is a function of the risks of material misstatement and detection risk."}, {"ch": 3, "term": "Inherent risk", "text": "The susceptibility of an assertion about a class of transaction, account balance or disclosure to a misstatement that could be material, either individually or when aggregated with other misstatements, before consideration of any related controls."}, {"ch": 3, "term": "Control risk", "text": "The risk that a misstatement that could occur in an assertion about a class of transaction, account balance or disclosure and that could be material, either individually or when aggregated with other misstatements, will not be prevented, or detected and corrected, on a timely basis by the entity's internal control."}, {"ch": 3, "term": "Detection risk", "text": "The risk that the procedures performed by the auditor to reduce audit risk to an acceptably low level will not detect a misstatement that exists and that could be material, either individually or when aggregated with other misstatements."}, {"ch": 3, "term": "Significant risk", "text": "an identified risk of material misstatements for which the assessment of inherent risk is close to the upper end of the spectrum of inherent risks."}, {"ch": 3, "term": "Fraud", "text": "an intentional act by one or more persons, involving the use of deception to gain an unjust or illegal advantage."}, {"ch": 3, "term": "Error", "text": "results from a genuine mistake or omission, and is not intentional."}, {"ch": 4, "term": "Relevance (of audit evidence)", "text": "Relevance deals with the logical connection with, or bearing upon, the purpose of the audit procedure, and, where appropriate, the assertion under consideration."}, {"ch": 4, "term": "Inspection", "text": "Looking at an item: of tangible assets; of entries in accounting records; of documents (e.g. invoices)."}, {"ch": 4, "term": "Observation", "text": "Watching a procedure (e.g. physical inventory counts, distribution of wages, opening of mail). Limited to the point in time when the observation takes place. The person performing the procedure may act differently when being observed."}, {"ch": 4, "term": "Inquiry", "text": "Seeking information from knowledgeable persons inside or outside the entity, evaluating responses to those enquiries, and corroborating those responses with other audit evidence."}, {"ch": 4, "term": "External confirmation", "text": "A specific type of inquiry – seeking confirmation from a third party (e.g. a bank or trade receivable)."}, {"ch": 4, "term": "Recalculation", "text": "Checking the mathematical accuracy of documents or records (e.g. adding up the list of year-end trade receivables)."}, {"ch": 4, "term": "Reperformance", "text": "Independently carrying out procedures or controls, which were originally performed by the client (e.g. reperforming the aging of year-end trade receivables)."}, {"ch": 4, "term": "Analytical procedures (as an audit procedure)", "text": "Evaluating and comparing financial and/or non-financial data for plausible relationships and investigating unexpected fluctuations (e.g. comparing last year's gross profit percentage to this year's)."}, {"ch": 4, "term": "Tests of controls", "text": "designed to evaluate the operating effectiveness of controls in preventing, or detecting and correcting, material misstatements at the assertion level."}, {"ch": 4, "term": "Substantive procedures", "text": "designed to detect material misstatements at the assertion level."}, {"ch": 4, "term": "Audit documentation", "text": "the record of: audit procedures performed; audit evidence obtained, and conclusions reached."}, {"ch": 4, "term": "Audit file", "text": "one or more folders (or other storage media) in physical or electronic form, containing the records that comprise the audit documentation for the whole engagement."}, {"ch": 4, "term": "Audit sampling", "text": "The application of audit procedures to less than 100% of items within a population of audit relevance such that all sampling units have a chance of selection in order to provide the auditor with a reasonable basis on which to draw conclusions about the entire population."}, {"ch": 4, "term": "Population", "text": "The entire set of data from which a sample is selected and about which the auditor wishes to draw conclusions."}, {"ch": 4, "term": "Sampling risk", "text": "The risk that the auditor's conclusion based on a sample may be different from the conclusion if the entire population were subjected to the same audit procedure."}, {"ch": 4, "term": "Non-sampling risk", "text": "The risk that the auditor reaches an erroneous conclusion for any reason not related to sampling risk."}, {"ch": 4, "term": "Anomaly", "text": "A misstatement or deviation that is demonstrably not representative of misstatements or deviations in a population."}, {"ch": 4, "term": "Sampling unit", "text": "The individual items constituting a population."}, {"ch": 4, "term": "Stratification", "text": "The process of dividing a population into sub-populations, each of which is a group of sampling units which have similar characteristics (often monetary value)."}, {"ch": 4, "term": "Tolerable misstatement", "text": "A monetary amount set by the auditor in respect of which the auditor seeks to obtain an appropriate level of assurance that the monetary amount set by the auditor is not exceeded by the actual misstatement in the population."}, {"ch": 4, "term": "Tolerable rate of deviation", "text": "A rate of deviation from prescribed internal control procedures set by the auditor in respect of which the auditor seeks to obtain an appropriate level of assurance that the rate of deviation set by the auditor is not exceeded by the actual rate of deviation in the population."}, {"ch": 4, "term": "Systematic sampling", "text": "a random starting point is chosen from the population and then items are selected with a standard gap between them (for example, every 10th item)."}, {"ch": 5, "term": "Internal control", "text": "Internal control may be defined as the process designed, put in place and maintained to provide assurance of a reasonable level regarding the achievement of the objectives of an entity. These objectives relate to the reliability of the financial reports, the efficiency and effectiveness of operations and adherence to relevant and applicable laws and regulations."}, {"ch": 5, "term": "Control environment", "text": "The 'control environment' is often referred to as the general 'attitude' to internal control of management and employees in the organisation."}, {"ch": 5, "term": "Control activities", "text": "Control activities are the policies and procedures, other than the control environment, used to ensure that the entity's objectives are achieved."}, {"ch": 5, "term": "General IT controls", "text": "policies and procedures that relate to many different applications (such as revenue, purchases and payroll). They support the effective functioning of application controls … by ensuring the continued proper operation of IT systems."}, {"ch": 5, "term": "Application controls", "text": "apply to the processing of individual applications (such as revenue, purchases or payroll). These controls help to ensure that transactions occurred, are authorised and are completely and accurately recorded and processed."}, {"ch": 5, "term": "Log file", "text": "A log file is a file that records events taking place in the execution of a system. This generates an audit trail that can be used to understand the activity of the system and to diagnose problems."}, {"ch": 5, "term": "Collusion", "text": "Collusion means that two or more people work together to avoid a control, possibly for the purpose of committing fraud."}, {"ch": 5, "term": "Management letter", "text": "A management letter is a report typically presented in columnar fashion detailing weaknesses observed in the client's system of internal controls."}, {"ch": 6, "term": "Test data", "text": "The use of test data involves the auditor processing a sample of data through the IT system and comparing the results obtained from the processing with pre-determined results."}, {"ch": 6, "term": "CAATs", "text": "CAATs can be defined as any technique that enables the auditor to use IT systems as a source of generating audit evidence."}, {"ch": 7, "term": "Analytical procedures", "text": "\"Analytical procedures\" are \"evaluations of financial information through analysis of plausible relationships among both financial and non-financial data\". They also encompass \"such investigation as is necessary of identified fluctuations or relationships that are inconsistent with other relevant information or that differ from expected values by a significant amount\"."}, {"ch": 9, "term": "Net realisable value (NRV)", "text": "the estimated selling price of the inventory in the ordinary course of business, minus (1) any estimated costs to complete the items (and make them available for sale) and (2) the estimated costs of making the sale."}, {"ch": 11, "term": "Arm's length transaction", "text": "A transaction conducted on such terms and conditions as between a willing buyer and a willing seller who are unrelated and are acting independently of each other and pursuing their own best interests."}, {"ch": 11, "term": "Related party", "text": "A party that is either: i. a related party as defined in the applicable financial reporting framework; or ii. where the applicable financial reporting framework establishes minimal or no related party requirements: a) A person or other entity that has control or significant influence, directly or indirectly through one or more intermediaries, over the reporting entity; b) Another entity over which the reporting entity has control or significant influence, directly or indirectly through one or more intermediaries; or c) Another entity that is under common control with the reporting entity through having: i. Common controlling ownership; ii. Owners who are close family members; or iii. Common key management."}, {"ch": 12, "term": "Internal audit", "text": "Internal audit consists of audit, investigation or review work carried out on a voluntary basis by an entity, for its own control purposes."}, {"ch": 12, "term": "Direct assistance", "text": "the use of internal auditors to perform audit procedures under the direction, supervision and review of the external auditor."}, {"ch": 12, "term": "Auditor's expert", "text": "an individual or an organisation that possesses skills, knowledge and experience in fields other than accounting or auditing."}, {"ch": 13, "term": "Integrity", "text": "to be straightforward and honest in all professional and business relationships."}, {"ch": 13, "term": "Objectivity", "text": "not to compromise professional or business judgements because of bias, conflict of interest or undue influence of others."}, {"ch": 13, "term": "Professional competence and due care", "text": "(i) Attain and maintain professional knowledge and skill at the level required to ensure that a client or employing organization receives competent professional service, based on current technical and professional standards and relevant legislation; and (ii) Act diligently and in accordance with applicable technical and professional standards"}, {"ch": 13, "term": "Confidentiality", "text": "to respect the confidentiality of information acquired as a result of professional and business relationships"}, {"ch": 13, "term": "Professional behaviour", "text": "(i) Comply with relevant laws and regulations. (ii) Behave in a manner consistent with the profession's responsibility to act in the public interest in all professional activities and business relationships; and (iii) Avoid any conduct that the chartered accountant knows or should know might discredit the profession"}, {"ch": 13, "term": "Actual independence", "text": "the auditor should not be influenced by anything which results in compromising his professional judgement while expressing an opinion."}, {"ch": 13, "term": "Perceived independence", "text": "The auditor must be seen to be independent, i.e. the auditor should avoid facts and circumstances due to which a third party may conclude that his integrity, objectivity or professional skepticism had been compromised."}, {"ch": 13, "term": "Self-interest threat", "text": "the threat that a financial or other interest will inappropriately influence a chartered accountant's judgment or behaviour"}, {"ch": 13, "term": "Self-review threat", "text": "the threat that a chartered accountant will not appropriately evaluate the results of a previous judgment made; or an activity performed by the accountant, or by another individual within the accountant's firm or employing organization, on which the accountant will rely when forming a judgment as part of performing a current service"}, {"ch": 13, "term": "Advocacy threat", "text": "the threat that a chartered accountant will promote a client's or employing organization's position to the point that the accountant's objectivity is compromised"}, {"ch": 13, "term": "Familiarity threat", "text": "the threat that due to a long or close relationship with a client, or employing organization, a chartered accountant will be too sympathetic to their interests or too accepting of their work"}, {"ch": 13, "term": "Intimidation threat", "text": "the threat that a chartered accountant will be deterred from acting objectively because of actual or perceived pressures, including attempts to exercise undue influence over the accountant"}, {"ch": 13, "term": "Acceptable level", "text": "a level at which a chartered accountant using the reasonable and informed third party test would likely conclude that the accountant complies with the fundamental principles."}, {"ch": 13, "term": "Safeguards", "text": "actions, individually or in combination, that the chartered accountant takes that effectively reduce threats to compliance with the fundamental principles to an acceptable level."}, {"ch": 14, "term": "Audit report", "text": "The audit report is the end-product of the external audit process. It is the document in which the auditor expresses his professional judgement on whether the financial statements present a 'true and fair view'."}, {"ch": 14, "term": "Expectation gap", "text": "The term 'expectation gap' refers to the fact that the public perception of the role and responsibilities of the external auditor is different from his statutory role and responsibilities. The expectations of the public are often set at a level higher than that at which the external auditor actually operates."}, {"ch": 14, "term": "Key audit matters", "text": "Those matters that, in the auditor's professional judgment, were of most significance in the audit of the financial statements of the current period. Key audit matters are selected from matters communicated with those charged with governance."}, {"ch": 14, "term": "Pervasive", "text": "A term used, in the context of misstatements, to describe the effects on the financial statements of misstatements or the possible effects on the financial statements of misstatements, if any, that are undetected due to an inability to obtain sufficient appropriate audit evidence. Pervasive effects on the financial statements are those that, in the auditor's judgment: Are not confined to specific elements, accounts or items of the financial statements; If so confined, represent or could represent a substantial proportion of the financial statements; or In relation to disclosures, are fundamental to users' understanding of the financial statements."}, {"ch": 14, "term": "Emphasis of matter paragraph", "text": "A paragraph included in the auditor's report that refers to a matter appropriately presented or disclosed in the financial statements that, in the auditor's judgment, is of such importance that it is fundamental to users' understanding of the financial statements."}, {"ch": 14, "term": "Other matter paragraph", "text": "A paragraph included in the auditor's report that refers to a matter other than those presented or disclosed in the financial statements that, in the auditor's judgment, is relevant to users' understanding of the audit, the auditor's responsibilities or the auditor's report."}, {"ch": 15, "term": "Misstatement", "text": "A difference between the amount, classification, presentation, or disclosure of a reported financial statement item and the amount, classification, presentation, or disclosure that is required for the item to be in accordance with the applicable financial reporting framework. Misstatements can arise from error or fraud."}, {"ch": 15, "term": "Uncorrected misstatements", "text": "Misstatements that the auditor has accumulated during audit and that have not been corrected."}, {"ch": 15, "term": "Factual misstatements", "text": "Misstatements about which there is no doubt."}, {"ch": 15, "term": "Judgmental misstatements", "text": "Differences arising from the judgments of management concerning accounting estimates, or selection or application of accounting policies that the auditor considers inappropriate."}, {"ch": 15, "term": "Projected misstatements", "text": "Auditor's best estimate of misstatements in populations. (See ISA 530)"}, {"ch": 15, "term": "Events after the reporting period", "text": "those events, favourable and unfavourable that occur between the end of the reporting period and the date when the financial statements are authorised for issue."}, {"ch": 15, "term": "Adjusting events", "text": "events that provide evidence of conditions that already existed at the end of the reporting period"}, {"ch": 15, "term": "Non-adjusting events", "text": "events that have occurred due to conditions arising after the reporting period"}, {"ch": 15, "term": "Written representation", "text": "A written statement by management provided to confirm certain matters or to support other audit evidence. It does not include financial statements, assertions, or supporting books and records."}, {"ch": 16, "term": "Assurance", "text": "'Assurance' means confidence."}, {"ch": 16, "term": "Reasonable assurance", "text": "A high (but not absolute) level of assurance provided by the practitioner's conclusion expressed in a positive form."}, {"ch": 16, "term": "Limited assurance", "text": "A moderate level of assurance provided by the practitioner's conclusion expressed in a negative form."}, {"ch": 16, "term": "Assurance engagement", "text": "An engagement in which a practitioner aims to obtain sufficient appropriate evidence in order to express a conclusion designed to enhance the degree of confidence of the intended users other than the responsible party about the subject matter information (that is, the outcome of the measurement or evaluation of an underlying subject matter against criteria)."}, {"ch": 16, "term": "Material misstatement (assurance engagements)", "text": "A material misstatement occurs when subject matter information… deviates from the applicable criteria in a way that could reasonably influence user decisions."}];
+const NAMES={"1": "Concept and need for audit", "2": "Obtaining an engagement", "3": "Planning and risk assessment", "4": "Evidence and sampling", "5": "Internal control", "6": "Tests of controls", "7": "Introduction to substantive procedures", "8": "Substantive procedures: Non-current assets", "9": "Substantive procedures: Current assets", "10": "Substantive procedures: Other areas", "11": "Related party transactions", "12": "Reliance on others", "13": "Professional ethics and code of conduct", "14": "Audit finalisation: Reporting", "15": "Audit finalisation: Final evaluation", "16": "Review and assurance engagements"};
+const KEY='caf8-defs-v1';
+const STEPS=['Read it, then write it once','A few words hidden','Half the words hidden','First letters only','Write it from memory'];
+const STOP=new Set('a an the of to and or in on by for that is are be as at it its this these those with from which who has have had was were will not no any if than then so such into within their there other also only may can must shall'.split(' '));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const norm=w=>w.toLowerCase().replace(/&/g,'and').replace(/[’']/g,"'").replace(/[^a-z0-9']/g,'').replace(/z/g,'s');
+DEFS.forEach((d,i)=>{d.id=d.ch+'|'+d.term;d.words=d.text.split(/\s+/).filter(Boolean)});
+const CHS=[...new Set(DEFS.map(d=>d.ch))];
+
+let S={c:{},per:6,chs:CHS.slice(),day:{date:'',n:0}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S.c=o.c||{};S.per=o.per||6;S.chs=Array.isArray(o.chs)&&o.chs.length?o.chs:CHS.slice();S.day=o.day||S.day}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dayInfo(){if(S.day.date!==today())S.day={date:today(),n:0};return S.day}
+const st=d=>S.c[d.id];
+const mastered=d=>{const c=st(d);return c&&c.n>=2};
+const isDue=d=>{const c=st(d);return c&&c.d<=today()};
+function status(d){const c=st(d);if(!c)return['New',''];if(c.n>=2)return[c.d<=today()?'Mastered · review due':'Mastered ✓',c.d<=today()?'d':'m'];if(c.d<=today())return['Due today · step '+(c.s+1)+'/5','d'];
+  const days=Math.round((new Date(c.d)-new Date(today()))/864e5);return['Step '+(c.s+1)+'/5 · back in '+days+' day'+(days>1?'s':''),'']}
+
+// ---------- speech ----------
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const canSpeak='speechSynthesis' in window;
+
+// ---------- home ----------
+let view='home',queue=[],cur=null,sessionStats={right:0,wrong:0,seen:new Set()},q='';
+function counts(){const pool=DEFS.filter(d=>S.chs.includes(d.ch));
+  const due=pool.filter(isDue);const fresh=pool.filter(d=>!st(d));const left=Math.max(0,S.per-dayInfo().n);
+  return{m:DEFS.filter(mastered).length,l:DEFS.filter(d=>st(d)&&!mastered(d)).length,due,fresh,newToday:Math.min(left,fresh.length)}}
+function home(){view='home';const k=counts(),p=Math.round(k.m*100/DEFS.length);
+  const startN=k.due.length+k.newToday;
+  $('app').innerHTML=`
+  <h1>CAF-8 definitions</h1>
+  <p class="sub">Learn all ${DEFS.length} definitions word for word, the book's wording. A few minutes a day.</p>
+  <div class="stats">
+    <div class="stat"><b>${k.m}</b><span>mastered</span></div>
+    <div class="stat"><b>${k.l}</b><span>learning</span></div>
+    <div class="stat"><b>${k.due.length}</b><span>due today</span></div>
+    <div class="stat"><b>${DEFS.length-k.m-k.l}</b><span>not started</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="--p:${p}%"></i></div>
+  <button class="btn solid big" id="go" ${startN?'':'disabled'}>${startN?`Start today's session · ${k.due.length} review${k.due.length===1?'':'s'} + ${k.newToday} new`:'All done for today ✓'}</button>
+  <div class="row" style="margin-top:10px"><button class="btn" id="browse">Browse all definitions</button><button class="btn" id="installBtn" hidden>Install app</button>${!startN&&k.fresh.length?'<button class="btn" id="more">Learn 3 more new</button>':''}</div>
+  <p class="meta" id="iosHint" hidden style="margin-top:8px"><b>Install on iPhone:</b> Share button in Safari → Add to Home Screen.</p>
+  <div class="panel"><h3>How it works</h3><div class="how">Each definition comes back in 5 steps, a little harder each time:<ol>${STEPS.map(s=>'<li>'+s+'</li>').join('')}</ol>
+  Steps 1–3 happen today, step 4 tomorrow, step 5 the day after. Then it comes back after 3 days, 7 days, 14 days. Write it from memory on two separate review days and it counts as <b>mastered</b>. Miss words and it drops back a step.</div></div>
+  <div class="panel"><h3>New definitions per day</h3><select id="per" aria-label="New definitions per day">${[3,5,6,8,10,15].map(n=>`<option ${n===S.per?'selected':''}>${n}</option>`).join('')}</select>
+  <h3 style="margin-top:14px">Chapters to practise</h3><div class="chips">${CHS.map(c=>`<button class="chip" data-ch="${c}" aria-pressed="${S.chs.includes(c)}">Ch ${c}</button>`).join('')}</div>
+  <p class="meta" style="margin:8px 0 0">Chapters 2, 8 and 10 have no definitions in the book. Your progress saves on this phone.</p></div>
+  <p class="meta"><a href="../">Study tracker</a> · <a href="../videos/">Practice videos</a></p>`;
+  $('go').onclick=start;$('browse').onclick=browse;
+  if($('more'))$('more').onclick=()=>{S.day.n=Math.max(0,S.day.n-3);save();start()};
+  $('per').onchange=e=>{S.per=+e.target.value;save();home()};
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const c=+b.dataset.ch;S.chs=S.chs.includes(c)?S.chs.filter(x=>x!==c):[...S.chs,c].sort((a,b)=>a-b);if(!S.chs.length)S.chs=[c];save();home()});
+  installUi();
+}
+
+// ---------- session ----------
+function start(){const k=counts();
+  queue=[...k.due.sort((a,b)=>st(a).d.localeCompare(st(b).d)),...k.fresh.slice(0,k.newToday)];
+  sessionStats={right:0,wrong:0,seen:new Set()};next()}
+function next(){if(!queue.length)return done();cur=queue.shift();render()}
+function result(pass){const c=S.c[cur.id]||(S.c[cur.id]={s:0,d:today(),n:0});
+  if(!sessionStats.seen.has(cur.id)&&c.s===0&&c.n===0&&!c.started){c.started=1;dayInfo().n++}
+  sessionStats.seen.add(cur.id);pass?sessionStats.right++:sessionStats.wrong++;
+  if(pass){if(c.s<4){c.s++;c.d=c.s>=3?addDays(1):today()}else{c.d=addDays([3,7,14,30][Math.min(c.n,3)]);c.n++}}
+  else{c.s=Math.max(1,c.s-1);c.d=today();if(c.n>0&&c.s<4)c.n=Math.max(0,c.n-1)}
+  save();if(c.d<=today())queue.push(cur);next()}
+function done(){view='done';$('app').innerHTML=`<h1>Session done</h1><p class="sub">${sessionStats.seen.size} definitions practised · ${sessionStats.right} right · ${sessionStats.wrong} to redo.</p>
+  <div class="panel"><p style="margin:0">Before you sleep, say today's definitions out loud once. Tomorrow's session will bring back the ones that need it.</p></div>
+  <button class="btn solid big" id="h">Back to home</button>`;$('h').onclick=home;scrollTo(0,0)}
+
+function header(){const c=st(cur),s=c?c.s:0;
+  return `<div class="top"><button class="btn" id="quit">Finish for now</button><span class="meta">${queue.length} left in queue</span></div>
+  <div class="card"><p class="meta" style="margin:0">Ch ${cur.ch} · ${esc(NAMES[cur.ch]||'')}</p><h2>${esc(cur.term)}</h2>
+  <div class="step" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>
+  <p class="steplabel">Step ${s+1} of 5: ${STEPS[s]}</p>`}
+const foot=()=>(cur.flag?`<p class="flag">Note: ${esc(cur.flag)}</p>`:'')+'</div>';
+function chunks(t){const raw=t.replace(/([,;:])\s+/g,'$1\n').replace(/\s+(?=\((?:i|ii|iii|iv|v|vi|a|b|c|d)\)\s)/g,'\n').replace(/\s+(?=(?:i|ii|iii|iv|v|vi)\.\s)/g,'\n').replace(/\s+(?=[a-d]\)\s)/g,'\n').split('\n').filter(Boolean);
+  const out=[];for(const p of raw){if(out.length&&out[out.length-1].split(' ').length<4)out[out.length-1]+=' '+p;else out.push(p)}return out}
+function pick(k){const idx=cur.words.map((w,i)=>[w,i]).filter(([w])=>{const n=norm(w);return n.length>=3&&!STOP.has(n)}).map(x=>x[1]);
+  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  return new Set(idx.slice(0,Math.max(1,Math.min(k,idx.length))))}
+function render(){view='card';const c=st(cur),s=c?c.s:0;let h=header();
+  if(s===0){h+=`<ol class="chunks">${chunks(cur.text).map(p=>'<li>'+esc(p)+'</li>').join('')}</ol>
+    <p class="meta">Read each line out loud. Then cover the screen and write the whole definition once on paper.</p>${foot()}
+    <div class="row">${canSpeak?'<button class="btn" id="say">🔊 Listen</button>':''}<button class="btn solid" id="ok">I've written it once ✓</button></div>`}
+  else if(s<=2){const content=cur.words.filter(w=>{const n=norm(w);return n.length>=3&&!STOP.has(n)}).length;
+    const k=s===1?Math.min(6,Math.max(1,Math.round(content*.25))):Math.min(14,Math.max(2,Math.round(content*.55)));
+    const B=pick(k);let n=0;
+    h+=`<p class="def">${cur.words.map((w,i)=>{if(!B.has(i))return esc(w);const m=w.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);
+      return esc(m[1])+`<span class="fixw" data-i="${i}"></span><input class="blank" data-i="${i}" data-n="${n++}" size="${Math.max(3,m[2].length)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Missing word ${n}">`+esc(m[3])}).join(' ')}</p>
+    <p class="res" id="res" aria-live="polite"></p>${foot()}
+    <div class="row"><button class="btn solid" id="chk">Check</button><button class="btn" id="show">Show answer</button>${canSpeak?'<button class="btn" id="say">🔊 Listen</button>':''}</div>`}
+  else{h+=s===3?`<p class="skel">${cur.words.map(w=>{const m=w.match(/^([^A-Za-z0-9]*)([A-Za-z0-9])(.*?)([^A-Za-z0-9]*)$/);return m?esc(m[1]+m[2]+m[3].replace(/[A-Za-z0-9]/g,'_')+m[4]):esc(w)}).join(' ')}</p>`
+      :`<p class="meta">Write the whole definition from memory: on paper, or type it below.</p>`;
+    h+=`<textarea id="ans" placeholder="Type it here (optional), or write it on paper" autocapitalize="sentences" spellcheck="false"></textarea>
+    <div id="reveal"></div>${foot()}
+    <div class="row" id="act"><button class="btn solid" id="rev">Show the answer</button></div>`}
+  $('app').innerHTML=h;scrollTo(0,0);
+  $('quit').onclick=home;
+  if($('say'))$('say').onclick=()=>speak(cur.term+'. '+cur.text);
+  if(s===0)$('ok').onclick=()=>result(true);
+  else if(s<=2){const ins=[...document.querySelectorAll('.blank')];ins[0]&&ins[0].focus({preventScroll:true});
+    let checked=false;
+    ins.forEach((el,j)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(ins[j+1])ins[j+1].focus();else $('chk').click()}}));
+    const mark=reveal=>{let ok=0;ins.forEach(el=>{const w=cur.words[+el.dataset.i],good=norm(el.value)===norm(w);el.readOnly=true;
+      el.classList.add(good&&!reveal?'ok':'no');if(good&&!reveal)ok++;else{const f=document.querySelector(`.fixw[data-i="${el.dataset.i}"]`);f.className='fix';f.textContent=w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')}});return ok};
+    $('chk').onclick=()=>{if(checked){result($('chk').dataset.pass==='1');return}checked=true;const ok=mark(false),all=ok===ins.length;
+      $('res').className='res '+(all?'good':'badr');$('res').textContent=all?`All ${ins.length} right. Well done.`:`${ok} of ${ins.length} right. The missed words are shown in red. This one comes back again today.`;
+      $('chk').textContent='Next →';$('chk').dataset.pass=all?'1':'0';$('show').hidden=true};
+    $('show').onclick=()=>{if(checked)return;checked=true;mark(true);$('res').className='res badr';$('res').textContent='Answer shown. Read it once more; it comes back again today.';$('chk').textContent='Next →';$('chk').dataset.pass='0';$('show').hidden=true}}
+  else{$('rev').onclick=()=>{const typed=$('ans').value.trim();let html='',line='';
+      if(typed){const a=typed.split(/\s+/).map(norm).filter(Boolean),b=cur.words.map(norm);
+        const m=a.length,n=b.length,L=Array.from({length:m+1},()=>new Uint16Array(n+1));
+        for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]&&b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+        const hit=new Set();let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]&&b[j]){hit.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+        const total=b.filter(Boolean).length,got=hit.size;
+        html=cur.words.map((w,k)=>hit.has(k)||!b[k]?esc(w):`<span class="miss">${esc(w)}</span>`).join(' ');
+        line=`<p class="res ${got===total?'good':'badr'}">You matched ${got} of ${total} words.${got===total?' Word for word!':' Missed or changed words are in red.'}</p>`}
+      else html=esc(cur.text);
+      $('reveal').innerHTML=`${line}<p class="def" style="border-left:4px solid var(--teal);padding-left:10px">${html}</p>`;
+      $('act').innerHTML=`<button class="btn solid" id="yes">Got it word for word</button><button class="btn bad" id="no">Missed some words</button>${canSpeak?'<button class="btn" id="say2">🔊 Listen</button>':''}`;
+      $('yes').onclick=()=>result(true);$('no').onclick=()=>result(false);if($('say2'))$('say2').onclick=()=>speak(cur.text)}}
+}
+
+// ---------- browse ----------
+function browse(){view='browse';
+  $('app').innerHTML=`<div class="top"><button class="btn" id="back">← Home</button><span class="meta">${DEFS.length} definitions</span></div>
+  <h1 style="margin-top:12px">All definitions</h1><input id="q" type="search" placeholder="Search, e.g. materiality" aria-label="Search definitions" value="${esc(q)}"><div id="bl"></div>`;
+  $('back').onclick=home;
+  const draw=()=>{const qq=q.toLowerCase();let h='',last=0;
+    DEFS.forEach((d,i)=>{if(qq&&!(d.term+' '+d.text).toLowerCase().includes(qq))return;
+      if(d.ch!==last){if(last)h+='</ul>';h+=`<p class="chh">Ch ${d.ch} · ${esc(NAMES[d.ch]||'')}</p><ul class="list">`;last=d.ch}
+      const [t,cl]=status(d);
+      h+=`<li><details><summary><b>${esc(d.term)}</b><span class="tag ${cl}">${t}</span></summary><div class="ex"><p class="def" style="font-size:17px">${esc(d.text)}</p>${d.flag?`<p class="flag">Note: ${esc(d.flag)}</p>`:''}<div class="row">${canSpeak?`<button class="btn" data-say="${i}">🔊 Listen</button>`:''}<button class="btn solid" data-go="${i}">Practise this now</button></div></div></details></li>`});
+    $('bl').innerHTML=h?h+'</ul>':'<p class="meta">No definitions match.</p>'};
+  draw();
+  let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();draw()},150)});
+  $('bl').addEventListener('click',e=>{const s=e.target.closest('[data-say]'),g=e.target.closest('[data-go]');
+    if(s)speak(DEFS[+s.dataset.say].text);
+    if(g){cur=DEFS[+g.dataset.go];queue=[];sessionStats={right:0,wrong:0,seen:new Set()};render()}})}
+
+// ---------- install ----------
+let bip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installUi()});
+addEventListener('appinstalled',()=>{bip=null;installUi()});
+function installUi(){const b=$('installBtn'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(b){b.hidden=!bip||standalone;b.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;installUi()}}
+  const ih=$('iosHint');if(ih)ih.hidden=standalone||!(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+home();
+</script>
+</body>
+</html>
