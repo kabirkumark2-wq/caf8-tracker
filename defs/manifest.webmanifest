@@ -1,7 +1,7 @@
 {
- "name": "CAF-8 Definitions Trainer",
- "short_name": "CAF-8 Defs",
- "description": "Learn the CAF-8 audit definitions word for word",
+ "name": "CAF-8 Memory Trainer",
+ "short_name": "CAF-8 Trainer",
+ "description": "CAF-8 definitions word for word, lists by key words, and the book practice questions",
  "id": "./",
  "start_url": "./",
  "scope": "./",
