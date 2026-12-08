@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAF-8 apps: install on laptop or phone</title>
+<meta name="theme-color" content="#1a1817">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(../fonts/lf-400.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(../fonts/lf-600.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(../fonts/lf-800.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#ffe9e2;--card:#fffaf8;--ink:#1a1817;--mute:#5d5450;--line:#ecccc2;--teal:#0d7680;--claret:#990f3d}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1512;--card:#271e1a;--ink:#f3e9e5;--mute:#b9aca6;--line:#433530;--teal:#3fb2bb;--claret:#e8608a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,16px)}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:800;font-size:22px;margin:0 0 4px}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 22px}
+.app{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.app img{width:52px;height:52px;border-radius:12px}
+.app p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box ol{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.note{color:var(--mute);font-size:15px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>CAF-8 apps</h1>
+  <p class="sub">Three free study apps for CAF-8 Audit and Assurance. Install them on your laptop or phone: they open in their own window, work without internet, and save your progress on that device.</p>
+  <div class="apps">
+    <div class="app"><img src="../icon-192.png" alt=""><h2>Study tracker</h2><p>The 16-day plan with daily tasks to tick, links to each chapter's notes and practice-question PDFs, and the practice videos.</p><a class="btn" href="../">Open the tracker</a></div>
+    <div class="app"><img src="../defs/icon-192.png" alt=""><h2>Memory trainer</h2><p>113 definitions word for word, 267 lists and tables by key words, and all 307 book practice questions, with spaced review.</p><a class="btn" href="../defs/">Open the trainer</a></div>
+    <div class="app"><img src="../videos/icon-192.png" alt=""><h2>Practice videos</h2><p>196 practice videos by chapter and by ISA, with a tick for each one you've watched.</p><a class="btn" href="../videos/">Open the videos</a></div>
+  </div>
+  <h2>How to install</h2>
+  <p class="sub">Open each app with the buttons above, then:</p>
+  <div class="how">
+    <div class="box"><h3>Laptop: Chrome or Edge (Windows or Mac)</h3><ol>
+      <li>Look at the right end of the address bar for the <b>install icon</b> (a small screen with a down arrow), or use the app's own <b>Install app</b> button.</li>
+      <li>Click it, then <b>Install</b>.</li>
+      <li>The app opens in its own window and appears in your Start menu, or in Applications and the Dock on a Mac.</li>
+    </ol><p class="note" style="margin:8px 0 0">No icon? Open the browser's <b>⋮</b> or <b>…</b> menu and look for <b>Install</b> or <b>Apps → Install this site as an app</b>.</p></div>
+    <div class="box"><h3>Mac: Safari (macOS Sonoma or newer)</h3><ol>
+      <li>Open the app in Safari.</li>
+      <li>Choose <b>File → Add to Dock</b>.</li>
+    </ol></div>
+    <div class="box"><h3>Android: Chrome</h3><ol>
+      <li>Tap <b>Install app</b> at the top of the app, or Chrome's <b>⋮</b> menu → <b>Install app</b>.</li>
+    </ol></div>
+    <div class="box"><h3>iPhone: Safari</h3><ol>
+      <li>Tap the <b>Share</b> button.</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+    </ol></div>
+  </div>
+  <p class="note">Progress is saved on each device separately, so your laptop and your phone keep their own ticks. The notes PDFs open in Google Drive with the Gmail they were shared with. Updates load automatically whenever you open an app with internet.</p>
+</main>
+</body>
+</html>
